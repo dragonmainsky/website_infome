@@ -135,16 +135,32 @@ button {
     position: fixed;
     inset: 0;
     z-index: 0;
-    display: grid;
-    place-items: center;
     overflow: hidden;
     color: var(--paper);
-    opacity: 0.12;
+    opacity: 0.26;
     pointer-events: none;
     user-select: none;
 }
 
 .season-field__art {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    transform: translate(-50%, -50%);
+    transform-origin: center;
+}
+
+.season-field__art[hidden] {
+    display: none;
+}
+
+/* No-JS and failed-load fallback. Kept near the old mono intensity
+   (0.26 × 0.65 ≈ 0.17) now that the live field runs brighter. */
+.season-field__fallback {
+    position: absolute;
+    top: 50%;
+    left: 50%;
     width: max-content;
     max-width: none;
     margin: 0;
@@ -152,8 +168,13 @@ button {
     font-size: clamp(12px, 2.6vw, 38px);
     line-height: 1;
     white-space: pre;
-    transform: scale(1.45);
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(1.45);
     transform-origin: center;
+}
+
+.season-field__fallback[hidden] {
+    display: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -1109,11 +1130,6 @@ h3 {
 
     .section-head__meta {
         text-align: left;
-    }
-
-    .season-field__art {
-        font-size: 14px;
-        transform: scale(2.1);
     }
 }
 

@@ -14,7 +14,13 @@ Also vendored, currently unused:
 
 Seasonal field, picked by `js/season-field.js` and animated in the background:
 
-- `cherry-blossom.js` — spring.
-- `sunrise.js` — summer.
-- `wind.js` — autumn.
-- `snowfall.js` — winter.
+- `scenes/misty-forest.js` — spring.
+- `scenes/cloud-sea.js` — summer.
+- `scenes/alpine-dawn.js` — autumn.
+- `scenes/snow-train.js` — winter.
+
+The seasonal scenes are 200×100 cells; see `scenes/README.md` for their source
+URLs. Their frames are drawn in their original palettes and ground colours on a
+canvas by `js/season-canvas.js`, a renderer adapted from ascii.rest's `mount`
+(MIT). The static autumn wind frame in `index.html` is the no-JS fallback and
+also covers a failed scene load.

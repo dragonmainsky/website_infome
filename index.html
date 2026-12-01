@@ -22,15 +22,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/vectordelia.css?v=78">
+    <link rel="stylesheet" href="css/vectordelia.css?v=80">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <!-- An animated seasonal ascii.rest field. The script swaps it to the
-         visitor's real-world season; the autumn frame is the no-JS fallback. -->
+    <!-- An animated seasonal ascii.rest scene, drawn in its original palette.
+         The script swaps it to the visitor's real-world season; the autumn
+         wind frame below is the no-JS fallback and also covers a failed scene
+         load. -->
     <div class="season-field" aria-hidden="true">
-        <pre class="season-field__art" id="season-art">       ▁▁──▔▔                                       ▁▁▁▁▁▁▁▁
+        <pre class="season-field__fallback" id="season-fallback">       ▁▁──▔▔                                       ▁▁▁▁▁▁▁▁
             ▁▁▁───▔
        ──▔▔▔              ▁▁▁▁▁▁              ▔▔▔▔───────
                      '▔▔▔▔      ▔▔▔
@@ -44,6 +46,7 @@
               ▔▔▔──▁▁▁              ▁▁───▔▔▔
            ·─▁▁▁▁     ▔▔▔▔──────▔▔▔▔      ▁▁──▔▔▔▔▔▔▔▔▔▔▔
                  ▔▔▔─────      .▁───────▔▔</pre>
+        <canvas class="season-field__art" id="season-art" hidden></canvas>
     </div>
 
     <header class="topbar">
@@ -462,7 +465,7 @@
             </div>
             <p class="footer__meta">
                 Mahasarakham University · built flat<br>
-                Seasonal field by <a href="https://ascii.rest/" target="_blank" rel="noopener">ascii.rest</a> / <a href="https://github.com/bas3line/ascii" target="_blank" rel="noopener">@bas3line</a> (MIT)
+                Seasonal scenes by <a href="https://ascii.rest/" target="_blank" rel="noopener">ascii.rest</a> / <a href="https://github.com/bas3line/ascii" target="_blank" rel="noopener">@bas3line</a> (MIT)
             </p>
             <button class="footer__top" type="button" onclick="window.scrollTo(0, 0)">[ back to top ]</button>
         </div>
@@ -471,6 +474,6 @@
     <script src="js/main.js?v=30"></script>
     <script src="js/ui-sound.js?v=2"></script>
     <script type="module" src="js/ascii-live.js?v=5"></script>
-    <script type="module" src="js/season-field.js?v=4"></script>
+    <script type="module" src="js/season-field.js?v=11"></script>
 </body>
 </html>
